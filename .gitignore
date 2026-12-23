@@ -1,0 +1,15 @@
+# Konten und Cloud-Spielstaende duerfen nie ins Repository
+.data/
+Tycoon-data/
+tycoon-db.json*
+tycoon.lock
+*.migrated
+*.corrupt-*
+
+_site/
+node_modules/
+.claude/
+.env*
+*.log
+Thumbs.db
+.DS_Store

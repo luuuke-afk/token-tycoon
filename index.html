@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Drachenhort AG</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="theme-cave">
+<div id="app">
+  <header id="topbar">
+    <div class="brand">
+      <span class="brand-ico">🐉</span>
+      <div>
+        <div class="brand-name">Drachenhort AG</div>
+        <div class="brand-sub" id="epoch-name">Die Höhle</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button id="btn-mute" class="icon-btn" type="button" title="Ton an/aus" aria-label="Ton an/aus">🔊</button>
+      <button id="btn-save" class="icon-btn" type="button" title="Jetzt speichern" aria-label="Speichern">💾</button>
+    </div>
+  </header>
+
+  <div id="layout">
+    <aside id="left" class="col"></aside>
+
+    <main id="center" class="col">
+      <section id="goldbox">
+        <div id="gold-label">Dein Hort</div>
+        <div id="gold-count">0</div>
+        <div id="gps-line"><span id="gps">0 pro Sekunde</span><span class="dot">•</span><span id="click-val">Klick: +1</span></div>
+        <div id="effects"></div>
+      </section>
+      <section id="hort">
+        <canvas id="hort-canvas" tabindex="0" aria-label="Goldhort – klicken, um Gold zu verdienen"></canvas>
+        <div id="bonus-layer"></div>
+        <div id="hort-hint">Klick den Hort!</div>
+      </section>
+      <section id="ticker">
+        <span class="ticker-label">📰 Drachenkurier</span>
+        <div class="ticker-track"><span id="ticker-text"></span></div>
+      </section>
+    </main>
+
+    <aside id="right" class="col">
+      <nav id="tabs"></nav>
+      <div id="panels"></div>
+    </aside>
+  </div>
+
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+  <div id="tooltip"></div>
+</div>
+<noscript>Drachenhort AG benötigt JavaScript.</noscript>
+
+<script src="js/data.js"></script>
+<script src="js/format.js"></script>
+<script src="js/state.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

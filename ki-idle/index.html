@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TOKEN TYCOON</title>
+<meta name="theme-color" content="#0a0e2a">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Token Tycoon">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+  <div id="scene-box">
+    <canvas id="scene" aria-label="Office scene"></canvas>
+  </div>
+  <div id="scene-labels"></div>
+  <div id="scene-focus"></div>
+
+  <div id="hud-cards">
+    <div id="hud-row">
+      <div id="hud-stack">
+        <div id="card-money" class="hc box">
+          <div class="brand-sub"><span id="company-name">-</span> <span id="chall-badge" class="chall-badge" style="display:none"></span></div>
+          <div id="money" class="money">0</div>
+          <div class="money-sub"><span id="income">+0/s</span></div>
+        </div>
+        <div id="card-level" class="hc box">
+          <div id="hud"></div>
+          <div id="hud-chips">
+            <div id="league-line"></div>
+            <div id="chron-line"></div>
+            <div id="inv-chip"></div>
+            <div id="deal-chip"></div>
+            <div id="ctx-chip"></div>
+          </div>
+        </div>
+      </div>
+      <div id="mini-btns">
+        <button id="btn-music" class="mini-btn" type="button" title="Music on/off" aria-label="Music on/off">♫</button>
+        <button id="btn-mute" class="mini-btn" type="button" title="Sound on/off" aria-label="Sound on/off">♪</button>
+        <button id="btn-opt" class="mini-btn" type="button" title="Options" aria-label="Options">⚙</button>
+        <button id="btn-save" class="mini-btn" type="button" title="Save" aria-label="Save">💾</button>
+      </div>
+    </div>
+    <div id="goal" class="hc box"></div>
+    <div id="event-bar"></div>
+  </div>
+
+  <section id="hq">
+    <div id="hq-l">
+      <div id="report" class="box"></div>
+      <div id="hq-graph" class="box"></div>
+      <div id="chat" class="box"></div>
+    </div>
+    <div id="hq-r">
+      <div id="hq-ctx" class="box"></div>
+      <div id="hq-chron" class="box"></div>
+      <div id="overview" class="box"></div>
+      <div id="hq-league" class="box"></div>
+      <div id="hq-online" class="box"></div>
+    </div>
+  </section>
+
+  <section id="right">
+    <nav id="tabs"></nav>
+    <div id="panels"></div>
+  </section>
+
+  <div id="bottom-bar">
+    <div id="view-switch">
+      <button id="vs-office" class="vs-btn sel" type="button" data-view="office">OFFICE</button>
+      <button id="vs-hq" class="vs-btn" type="button" data-view="hq">HQ<span id="vs-dot" class="vs-dot"></span></button>
+    </div>
+    <footer id="ticker">
+      <span class="ticker-label">NEWS</span>
+      <div class="ticker-track"><span id="ticker-text"></span></div>
+    </footer>
+  </div>
+
+  <div id="lv-flash"></div>
+  <div id="celebrate"><div class="cb-title"></div><div class="cb-sub"></div></div>
+  <div id="toasts"></div>
+  <div id="modal-root"></div>
+</div>
+<div id="tut-root"></div>
+<noscript>TOKEN TYCOON needs JavaScript.</noscript>
+
+<script src="js/layout.js"></script>
+<script src="js/data.js"></script>
+<script src="js/data-v2.js"></script>
+<script src="js/data-v3.js"></script>
+<script src="js/data-v4.js"></script>
+<script src="js/data-v5.js"></script>
+<script src="js/data-v6.js"></script>
+<script src="js/data-v7.js"></script>
+<script src="js/data-v8.js"></script>
+<script src="js/data-v9.js"></script>
+<script src="js/sprites.js"></script>
+<script src="js/sprites-v3.js"></script>
+<script src="js/sprites-v4.js"></script>
+<script src="js/format.js"></script>
+<script src="js/state.js"></script>
+<script src="js/economy.js"></script>
+<script src="js/market.js"></script>
+<script src="js/research.js"></script>
+<script src="js/league.js"></script>
+<script src="js/halluc.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/ipo.js"></script>
+<script src="js/challenges.js"></script>
+<script src="js/skins.js"></script>
+<script src="js/singularity.js"></script>
+<script src="js/office.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/pixel.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/tutorial.js"></script>
+<script src="js/board.js"></script>
+<script src="js/graph.js"></script>
+<script src="js/chron.js"></script>
+<script src="js/deals.js"></script>
+<script src="js/ctx.js"></script>
+<script src="js/online.js"></script>
+<script src="js/keys.js"></script>
+<script src="js/main.js"></script>
+<script>
+// PWA (v0.16): Service Worker nur ueber http(s); Fehler still ignorieren
+(function () {
+  try {
+    if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
+      window.addEventListener('load', function () { navigator.serviceWorker.register('sw.js').catch(function () { /* egal */ }); });
+    }
+  } catch (e) { /* egal */ }
+})();
+</script>
+</body>
+</html>

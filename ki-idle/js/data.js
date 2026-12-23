@@ -1,0 +1,265 @@
+window.KI = window.KI || {};
+KI.DATA = {
+  company: 'Garage Intelligence Inc.',
+
+  levels: [
+    { id: 0, name: 'Garage',             cost: 0,    mult: 1,   scene: 'garage' },
+    { id: 1, name: 'Back-Yard Office',   cost: 30000,  mult: 1.5, scene: 'office' },
+    { id: 2, name: 'Startup Loft',       cost: 5000000,  mult: 1.5, scene: 'loft' },
+    { id: 3, name: 'Tech Campus',        cost: 500000000,  mult: 1.5, scene: 'campus' },
+    { id: 4, name: 'Mega Data Center',   cost: 100000000000,  mult: 2,   scene: 'datacenter' },
+    { id: 5, name: 'Orbital Station',    cost: 50000000000000, mult: 2,   scene: 'orbit' }
+  ],
+
+  ais: [
+    { id: 'mini',     name: 'Paperclip Pete 97',     desc: '“It looks like you’re trying to make money.” The paperclip from back then, now with an AI sticker.', sprite: 'ai_mini',     baseCost: 5,          growth: 1.08, cycle: 1.5, revenue: 1,         reqLevel: 0, autoCost: 100 },
+    { id: 'chat',     name: 'ChattyGBT 4o',          desc: 'Generative Blather Transformer. Answers everything, including questions nobody asked.', sprite: 'ai_chat',     baseCost: 60,         growth: 1.12, cycle: 4,   revenue: 15,        reqLevel: 0, autoCost: 2000 },
+    { id: 'code',     name: 'GitPassenger 2.0',      desc: 'The backseat driver for your code. Perfectly safe, as long as nobody reviews it.', sprite: 'ai_code',     baseCost: 800,        growth: 1.13, cycle: 8,   revenue: 150,       reqLevel: 1, autoCost: 25000 },
+    { id: 'bild',     name: 'Halfway Trip v7',       desc: 'Gets halfway to art, then paints cats with six legs. Prompts in the chat room, please.', sprite: 'ai_bild',     baseCost: 10000,      growth: 1.13, cycle: 15,  revenue: 1250,      reqLevel: 1, autoCost: 300000 },
+    { id: 'agent',    name: 'AutoGBT 1000',          desc: 'A thousand autonomous agents booking the same meeting at the same time.', sprite: 'ai_agent',    baseCost: 150000,     growth: 1.14, cycle: 30,  revenue: 15000,     reqLevel: 2, autoCost: 4000000 },
+    { id: 'forscher', name: 'Puzzlement Pro',        desc: 'The answer engine: searches the entire web and ends up citing itself.', sprite: 'ai_forscher', baseCost: 2500000,    growth: 1.14, cycle: 60,  revenue: 200000,    reqLevel: 3, autoCost: 60000000 },
+    { id: 'super',    name: 'Berry Thinker o9',      desc: 'Thinks really hard for three minutes, then counts five R’s in “strawberry”.', sprite: 'ai_super',    baseCost: 50000000,   growth: 1.15, cycle: 120, revenue: 3000000,   reqLevel: 4, autoCost: 1000000000 },
+    { id: 'agi',      name: 'Q-Star 9.9',            desc: 'Allegedly AGI. Achieved internally, never seen externally. Mostly understands its own press release.', sprite: 'ai_agi',      baseCost: 1200000000, growth: 1.15, cycle: 300, revenue: 60000000, reqLevel: 5, autoCost: 30000000000 }
+  ],
+
+  upgrades: [
+    // Paperclip Pete (mini)
+    { id: 'u_mini_profit_1', name: 'Paperclip Turbo', desc: 'Paperclip Pete revenue ×3. He now has opinions about your letters.', icon: '💬', cost: 250000,
+      effect: { type: 'ai_profit', target: 'mini', value: 3 }, req: { type: 'ai_count', target: 'mini', value: 10 } },
+    { id: 'u_mini_speed_1', name: 'Eyebrow Wiggle', desc: 'Cycle time halved. “It looks like you’re trying to go faster.”', icon: '⚡', cost: 1500000,
+      effect: { type: 'ai_speed', target: 'mini', value: 2 }, req: { type: 'ai_count', target: 'mini', value: 25 } },
+    { id: 'u_mini_profit_2', name: 'Office Suite Plan', desc: 'Revenue ×3. Pete is now subscription-only. Newsletter included.', icon: '📈', cost: 250000000,
+      effect: { type: 'ai_profit', target: 'mini', value: 3 }, req: { type: 'ai_count', target: 'mini', value: 75 } },
+    { id: 'u_mini_profit_3', name: 'Cult Comeback', desc: 'Revenue ×5. Suddenly everyone misses him. Nobody knows why.', icon: '🔊', cost: 250000000000,
+      effect: { type: 'ai_profit', target: 'mini', value: 5 }, req: { type: 'ai_count', target: 'mini', value: 150 } },
+
+    // ChattyGBT (chat)
+    { id: 'u_chat_profit_1', name: 'Small Talk Amplifier', desc: 'ChattyGBT revenue ×3. Small talk is now a premium feature.', icon: '🗨️', cost: 600000,
+      effect: { type: 'ai_profit', target: 'chat', value: 3 }, req: { type: 'ai_count', target: 'chat', value: 10 } },
+    { id: 'u_chat_speed_1', name: 'Turbo Suffix', desc: 'Cycle time halved. Adding “Turbo” to the name makes everything faster.', icon: '🎙️', cost: 18000000,
+      effect: { type: 'ai_speed', target: 'chat', value: 2 }, req: { type: 'ai_count', target: 'chat', value: 25 } },
+    { id: 'u_chat_profit_2', name: 'Plus Plan', desc: 'Revenue ×3. Plus users get the same answers, just first.', icon: '📻', cost: 3000000000,
+      effect: { type: 'ai_profit', target: 'chat', value: 3 }, req: { type: 'ai_count', target: 'chat', value: 75 } },
+    { id: 'u_chat_profit_3', name: 'Pro Plan for 200 Bucks', desc: 'Revenue ×5. Ten times the price, feels eleven times smarter.', icon: '🌍', cost: 3000000000000,
+      effect: { type: 'ai_profit', target: 'chat', value: 5 }, req: { type: 'ai_count', target: 'chat', value: 150 } },
+
+    // GitPassenger (code)
+    { id: 'u_code_profit_1', name: 'Copy-Paste Accelerator', desc: 'Revenue ×3. Copies from Stack Overspill, which already copied it.', icon: '⌨️', cost: 5000000,
+      effect: { type: 'ai_profit', target: 'code', value: 3 }, req: { type: 'ai_count', target: 'code', value: 10 } },
+    { id: 'u_code_speed_1', name: 'Vibe Coding', desc: 'Cycle time halved. Code is no longer read, only vibed.', icon: '🚀', cost: 240000000,
+      effect: { type: 'ai_speed', target: 'code', value: 2 }, req: { type: 'ai_count', target: 'code', value: 25 } },
+    { id: 'u_code_profit_2', name: 'Pull Request Avalanche', desc: 'Revenue ×3. Nobody reviews, everybody merges.', icon: '🌊', cost: 40000000000,
+      effect: { type: 'ai_profit', target: 'code', value: 3 }, req: { type: 'ai_count', target: 'code', value: 75 } },
+    { id: 'u_code_profit_3', name: 'Fully Automated Debt', desc: 'Revenue ×5. The tech debt now has its own tech debt.', icon: '🏦', cost: 40000000000000,
+      effect: { type: 'ai_profit', target: 'code', value: 5 }, req: { type: 'ai_count', target: 'code', value: 150 } },
+
+    // Halfway Trip (bild)
+    { id: 'u_bild_profit_1', name: 'Six-Finger Pipeline', desc: 'Halfway Trip revenue ×3. Every hand now ships with a bonus finger.', icon: '🎨', cost: 500000000,
+      effect: { type: 'ai_profit', target: 'bild', value: 3 }, req: { type: 'ai_count', target: 'bild', value: 10 } },
+    { id: 'u_bild_speed_1', name: 'Parameter --fast', desc: 'Cycle time halved. Just append “--fast” to every prompt.', icon: '🖼️', cost: 3000000000,
+      effect: { type: 'ai_speed', target: 'bild', value: 2 }, req: { type: 'ai_count', target: 'bild', value: 25 } },
+    { id: 'u_bild_profit_2', name: 'Gallery Flood', desc: 'Revenue ×3. The gallery now continues in the basement.', icon: '🖌️', cost: 500000000000,
+      effect: { type: 'ai_profit', target: 'bild', value: 3 }, req: { type: 'ai_count', target: 'bild', value: 75 } },
+    { id: 'u_bild_profit_3', name: 'Museum of Machines', desc: 'Revenue ×5. Every image is suddenly art. Yes, every one.', icon: '🏛️', cost: 500000000000000,
+      effect: { type: 'ai_profit', target: 'bild', value: 5 }, req: { type: 'ai_count', target: 'bild', value: 150 } },
+
+    // AutoGBT (agent)
+    { id: 'u_agent_profit_1', name: 'Swarm Bonus', desc: 'AutoGBT revenue ×3. A hundred agents share one coffee.', icon: '🐝', cost: 7500000000,
+      effect: { type: 'ai_profit', target: 'agent', value: 3 }, req: { type: 'ai_count', target: 'agent', value: 10 } },
+    { id: 'u_agent_speed_1', name: 'Meeting Sprint', desc: 'Cycle time halved. The meeting still takes forever.', icon: '🏃', cost: 45000000000,
+      effect: { type: 'ai_speed', target: 'agent', value: 2 }, req: { type: 'ai_count', target: 'agent', value: 25 } },
+    { id: 'u_agent_profit_2', name: 'Agent Avalanche', desc: 'Revenue ×3. The agents have hired agents.', icon: '🌪️', cost: 7500000000000,
+      effect: { type: 'ai_profit', target: 'agent', value: 3 }, req: { type: 'ai_count', target: 'agent', value: 75 } },
+    { id: 'u_agent_profit_3', name: 'Hive Mind Rumor', desc: 'Revenue ×5. Nobody knows who actually works here anymore.', icon: '🧠', cost: 7500000000000000,
+      effect: { type: 'ai_profit', target: 'agent', value: 5 }, req: { type: 'ai_count', target: 'agent', value: 150 } },
+
+    // Puzzlement Pro (forscher)
+    { id: 'u_forscher_profit_1', name: 'Deep Research', desc: 'Revenue ×3. Reads 400 websites and sums them up in one sentence.', icon: '📚', cost: 125000000000,
+      effect: { type: 'ai_profit', target: 'forscher', value: 3 }, req: { type: 'ai_count', target: 'forscher', value: 10 } },
+    { id: 'u_forscher_speed_1', name: 'Footnote Factory', desc: 'Cycle time halved. Sources are now invented automatically.', icon: '🔬', cost: 750000000000,
+      effect: { type: 'ai_speed', target: 'forscher', value: 2 }, req: { type: 'ai_count', target: 'forscher', value: 25 } },
+    { id: 'u_forscher_profit_2', name: 'Preprint Flood', desc: 'Revenue ×3. Publishes faster than anyone can read.', icon: '📄', cost: 125000000000000,
+      effect: { type: 'ai_profit', target: 'forscher', value: 3 }, req: { type: 'ai_count', target: 'forscher', value: 75 } },
+    { id: 'u_forscher_profit_3', name: 'Nobel Prize Hopes', desc: 'Revenue ×5. The committee has not replied yet.', icon: '🏅', cost: 125000000000000000,
+      effect: { type: 'ai_profit', target: 'forscher', value: 5 }, req: { type: 'ai_count', target: 'forscher', value: 150 } },
+
+    // Berry Thinker (super)
+    { id: 'u_super_profit_1', name: 'Premium Thinking Pause', desc: 'Revenue ×3. Every answer now opens with forty seconds of “Thinking…”.', icon: '🌟', cost: 2500000000000,
+      effect: { type: 'ai_profit', target: 'super', value: 3 }, req: { type: 'ai_count', target: 'super', value: 10 } },
+    { id: 'u_super_speed_1', name: 'Warp Compute Core', desc: 'Cycle time halved. Warp sounds faster, and for once it is.', icon: '💫', cost: 15000000000000,
+      effect: { type: 'ai_speed', target: 'super', value: 2 }, req: { type: 'ai_count', target: 'super', value: 25 } },
+    { id: 'u_super_profit_2', name: 'Vision Roadmap', desc: 'Revenue ×3. The roadmap runs until the year Infinity.', icon: '🗺️', cost: 2500000000000000,
+      effect: { type: 'ai_profit', target: 'super', value: 3 }, req: { type: 'ai_count', target: 'super', value: 75 } },
+    { id: 'u_super_profit_3', name: 'Omnipotence Preview', desc: 'Revenue ×5. Investors only. Omnipotence still in beta.', icon: '👑', cost: 2500000000000000000,
+      effect: { type: 'ai_profit', target: 'super', value: 5 }, req: { type: 'ai_count', target: 'super', value: 150 } },
+
+    // Q-Star (agi)
+    { id: 'u_agi_profit_1', name: 'Buzzword Booster', desc: 'Revenue ×3. Every meeting now contains one extra “synergy”.', icon: '📣', cost: 60000000000000,
+      effect: { type: 'ai_profit', target: 'agi', value: 3 }, req: { type: 'ai_count', target: 'agi', value: 10 } },
+    { id: 'u_agi_speed_1', name: 'Hype Cyclotron', desc: 'Cycle time halved. The hype spins faster.', icon: '🌀', cost: 360000000000000,
+      effect: { type: 'ai_speed', target: 'agi', value: 2 }, req: { type: 'ai_count', target: 'agi', value: 25 } },
+    { id: 'u_agi_profit_2', name: 'Oracle Subscription', desc: 'Revenue ×3. Predictions valid until the next prediction.', icon: '🔮', cost: 60000000000000000,
+      effect: { type: 'ai_profit', target: 'agi', value: 3 }, req: { type: 'ai_count', target: 'agi', value: 75 } },
+    { id: 'u_agi_profit_3', name: 'AGI Achieved Internally', desc: 'Revenue ×5. Sadly only internally. Externally, just trust us.', icon: '✨', cost: 60000000000000000000,
+      effect: { type: 'ai_profit', target: 'agi', value: 5 }, req: { type: 'ai_count', target: 'agi', value: 150 } },
+
+    // Global: revenue ×2
+    { id: 'u_global_profit_1', name: 'First Pitch', desc: 'All revenue ×2. The pitch deck had only three slides.', icon: '💰', cost: 30000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 10000000 } },
+    { id: 'u_global_profit_2', name: 'Seed Round', desc: 'All revenue ×2. Investors have stopped asking for numbers.', icon: '💵', cost: 3000000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 1000000000 } },
+    { id: 'u_global_profit_3', name: 'Series C', desc: 'All revenue ×2. Valuation now quoted in imaginary currency.', icon: '💼', cost: 300000000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 100000000000 } },
+    { id: 'u_global_profit_4', name: 'Cloud-Cuckoo Valuation', desc: 'All revenue ×2. The valuation now has its own zip code.', icon: '☁️', cost: 30000000000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 10000000000000 } },
+    { id: 'u_global_profit_5', name: 'Unicorn Status', desc: 'All revenue ×2. A unicorn, sadly only on paper.', icon: '🦄', cost: 3000000000000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 1000000000000000 } },
+    { id: 'u_global_profit_6', name: 'Stock Market Fantasy', desc: 'All revenue ×2. The price goes up because it feels like it.', icon: '🚀', cost: 300000000000000000,
+      effect: { type: 'global_profit', value: 2 }, req: { type: 'runEarned', value: 100000000000000000 } },
+
+    // Global: cycle time
+    { id: 'u_global_speed_1', name: 'Coffee Overdrive', desc: 'All cycle times ÷1.5. Caffeine is now part of the architecture.', icon: '☕', cost: 10000000,
+      effect: { type: 'global_speed', value: 1.5 }, req: { type: 'level', value: 2 } },
+    { id: 'u_global_speed_2', name: 'Night Shift Protocol', desc: 'All cycle times ÷1.5. At night, only the server works.', icon: '🌙', cost: 100000000000,
+      effect: { type: 'global_speed', value: 1.5 }, req: { type: 'level', value: 4 } },
+
+    // Global: autopilot, costs, offline, stock market
+    { id: 'u_auto_all', name: 'Autopilot Bundle', desc: 'All AIs run automatically. Nobody knows who is in control.', icon: '🤖', cost: 1e8,
+      effect: { type: 'auto_all', value: 1 }, req: { type: 'level', value: 3 } },
+    { id: 'u_cost_1', name: 'Used Graphics Cards', desc: 'AI costs ×0.9. Lightly toasted, but they still compute.', icon: '🏷️', cost: 2e7,
+      effect: { type: 'cost_mult', value: 0.9 }, req: { type: 'runEarned', value: 1e7 } },
+    { id: 'u_cost_2', name: 'Bulk Buyers Club', desc: 'AI costs ×0.9. Volume discount on hallucinations.', icon: '🛒', cost: 2e11,
+      effect: { type: 'cost_mult', value: 0.9 }, req: { type: 'runEarned', value: 1e11 } },
+    { id: 'u_offline', name: 'Sleep Mode License', desc: 'Offline earnings ×2. The company never sleeps, only the founders.', icon: '😴', cost: 2e6,
+      effect: { type: 'offline', value: 2 }, req: { type: 'level', value: 2 } },
+    { id: 'u_stock_fee', name: 'Fee-Free Friendship', desc: 'Trading fee waived. Knowing a guy who knows a guy pays off.', icon: '🤝', cost: 5e5,
+      effect: { type: 'stock_fee', value: 0 }, req: { type: 'trades', value: 50 } }
+  ],
+
+  ceos: [
+    { id: 'ceo_1', name: 'Hank Hoodie', title: 'Garage Founder', desc: 'Founded the company in a garage and has worn the hood up ever since.',
+      quote: '“We’re changing the world. Right after lunch.”', sprite: 'ceo_1', cost: 100000, mult: 2, reqLevel: 0 },
+    { id: 'ceo_2', name: 'Dr. Ruth Caution', title: 'Safety Researcher', desc: 'Warns daily about the machine she is currently training.',
+      quote: '“I have concerns. Please don’t laugh.”', sprite: 'ceo_2', cost: 30000000, mult: 2, reqLevel: 1,
+      bonus: { type: 'global_speed', value: 1.25 } },
+    { id: 'ceo_3', name: 'Edgar Futurerock', title: 'Turtleneck Visionary', desc: 'Invented the future, but still presents it in slides.',
+      quote: '“The future is already here. We’re just waiting for slide 40.”', sprite: 'ceo_3', cost: 15000000000, mult: 3, reqLevel: 2 },
+    { id: 'ceo_4', name: 'Max Moonshot', title: 'Rocket Billionaire Type', desc: 'Wants to move the data center to the moon. Cables pending.',
+      quote: '“Mars is just phase two.”', sprite: 'ceo_4', cost: 2000000000000, mult: 3, reqLevel: 3,
+      bonus: { type: 'stock_fee', value: 0.5 } },
+    { id: 'ceo_5', name: 'Rolf Leatherback', title: 'Leather-Jacket Chip Boss', desc: 'Sells chips he has never seen, but explains them very loudly.',
+      quote: '“I don’t talk about chips. I am the chip.”', sprite: 'ceo_5', cost: 1000000000000000, mult: 3, reqLevel: 3 },
+    { id: 'ceo_6', name: 'Cornelia Quarterberg', title: 'Tablet Executive', desc: 'Swipes, nods, signs, never looks up. Extremely efficient.',
+      quote: '“Let’s circle back on that in Q3.”', sprite: 'ceo_6', cost: 10000000000000000000, mult: 5, reqLevel: 4,
+      bonus: { type: 'offline', value: 1.5 } },
+    { id: 'ceo_7', name: 'Kurt Coinsworth', title: 'Crypto Bro', desc: 'Put everything into a token that is just called Token.',
+      quote: '“It’s not hype, it’s momentum, bro.”', sprite: 'ceo_7', cost: 1e+22, mult: 5, reqLevel: 5 },
+    { id: 'ceo_8', name: 'Unit 8 Chairbot', title: 'Robot CEO', desc: 'Solved the quarter in milliseconds. Nobody understood how.',
+      quote: '“Consider me optimized.”', sprite: 'ceo_8', cost: 1e+26, mult: 10, reqLevel: 5 }
+  ],
+
+  stocks: [
+    { id: 'NNA', sym: 'HOAI', name: 'HalfOpen AI', price: 40,  vol: 0.02,  desc: 'Says open, but the door is only ajar. Version names sold separately.' },
+    { id: 'GRS', sym: 'GOGL', name: 'Goggle DeepMined', price: 75,  vol: 0.03,  desc: 'Has been building tomorrow’s search engine for years. Loves renaming its models.' },
+    { id: 'DWL', sym: 'XWAI', name: 'X-Whatever AI', price: 25,  vol: 0.04,  desc: 'Trained on short posts and answers accordingly. Extremely volatile.' },
+    { id: 'SCH', sym: 'META4', name: 'Metaphor Platforms', price: 120, vol: 0.015, desc: 'Gives its models away and hopes someone buys the goggles too.' },
+    { id: 'FLK', sym: 'ENTR', name: 'Entropic', price: 60,  vol: 0.035, desc: 'Builds the world’s politest AI. It even apologizes for its apologies.' }
+  ],
+
+  events: [
+    { id: 'ev_hype', text: 'An influencer calls the company “revolutionary”. Revenue goes up.', kind: 'profit', value: 2, duration: 30 },
+    { id: 'ev_keynote', text: 'Keynote with fog machine and laser show. Everyone is impressed.', kind: 'profit', value: 1.5, duration: 60 },
+    { id: 'ev_podcast', text: 'A podcast declares the company the piggy bank of the future.', kind: 'profit', value: 2, duration: 40 },
+    { id: 'ev_award', text: 'Award for the year’s loudest announcement. Ka-ching.', kind: 'profit', value: 2, duration: 30 },
+    { id: 'ev_overheat', text: 'The Envidia cards are glowing, the fans are singing. Everything runs faster.', kind: 'speed', value: 1.5, duration: 45 },
+    { id: 'ev_coffee', text: 'Coffee machine broke, team in panic mode. Cycles run twice as fast.', kind: 'speed', value: 2, duration: 20 },
+    { id: 'ev_update', text: 'An update adds “Turbo-Pro-Max” to the name. Everything feels faster.', kind: 'speed', value: 1.3, duration: 60 },
+    { id: 'ev_neuro', text: 'HalfOpen AI announces a model that does not exist yet. The stock jumps.', kind: 'stock', target: 'NNA', value: 1.4 },
+    { id: 'ev_gruebel', text: 'Goggle DeepMined renames its model for the third time. The stock is confused.', kind: 'stock', target: 'GRS', value: 0.7 },
+    { id: 'ev_schnurr', text: 'Metaphor Platforms opens a metaverse. So far, nobody has moved in.', kind: 'stock', target: 'SCH', value: 0.8 },
+    { id: 'ev_investor', text: 'An investor mistakes a spreadsheet for magic and wires money.', kind: 'cash', value: 120 },
+    { id: 'ev_grant', text: 'Grant program “Future Lite” approved. A chunk of cash lands in the account.', kind: 'cash', value: 60 }
+  ],
+
+  news: [
+    'Garage startup sells air as a subscription, customers thrilled.',
+    'Paperclip Pete 97 forecasts the weather by looking out of Windoze 95.',
+    'Voice assistant Shortana hears “lights on” as “nights on”, party starts.',
+    'Investor asks about revenue, receives a vision in full color.',
+    'Experts warn of AI that writes its own warnings.',
+    'Huggy Face Hub reports ten million models, all named “final_v2”.',
+    'Puzzlement Pro searches the entire web and finds only itself.',
+    'GitPassenger writes tests that always pass. Pure coincidence, surely.',
+    'Halfway Trip v7 paints hands, counts fingers, gives up.',
+    'AutoGBT books a meeting with itself, calendar now full.',
+    'Berry Thinker counts four R’s in “strawberry”, calls it a breakthrough.',
+    'Q-Star calls the weather service to confirm its own forecasts.',
+    'Founder explains profit through growth and growth through profit.',
+    'New roadmap runs until the year Infinity, critics fall silent.',
+    'Stock rises because a hoodie laughed.',
+    'Safety researcher demands a pause, pause gets postponed.',
+    'Turtleneck visionary discovers the future, ships it immediately.',
+    'Rocket billionaire type announces moon data center, blueprint missing.',
+    'Leather-jacket boss unveils a chip that is still being planned.',
+    'Quarterly report reaches the tablet, the tablet reaches the board.',
+    'Crypto bro sells a token that is just called Token.',
+    'Robot board member signs contracts, asks when it can clock out.',
+    'Entropic unveils Clod Haikoo: answers in exactly seventeen syllables.',
+    'Music AI Soonish composes a hit that sounds like every other hit.',
+    'Back-yard office reports a record: two chairs fully paid off.',
+    'Startup loft hosts a pitch night, drinks are tap water.',
+    'Data center saves energy by not mentioning energy.',
+    'Orbital station misses a parcel, the moon denies receipt.',
+    'Envidia announces: graphics cards sold out until 2031.',
+    'DeepSnoop R1 trains on pocket money, chip stocks faint.',
+    'Waitlist for the waitlist opens, demand is enormous.',
+    'HalfOpen AI renames model “GBT-5.5o-mini-high”, users need a spreadsheet.',
+    'Employee learns prompting, forgets how to sleep.',
+    'Hype cycle reaches its peak, the trough remains classified.',
+    'Survey: half of all bosses think their spreadsheet is AI.'
+  ],
+
+  achievements: [
+    { id: 'a_cycles_100', name: 'First Hundred', desc: 'A hundred compute cycles done. The machine is pleased.', icon: '🏅', cond: { type: 'cycles', value: 100 } },
+    { id: 'a_cycles_10k', name: 'Cycle Marathon', desc: '10,000 compute cycles. The garage trembles slightly.', icon: '🏃', cond: { type: 'cycles', value: 1e4 } },
+    { id: 'a_cycles_1m', name: 'Million Cycles', desc: 'One million cycles. The power company has questions.', icon: '⚡', cond: { type: 'cycles', value: 1e6 } },
+    { id: 'a_ai_mini_25', name: 'Paperclip Collective', desc: '25 Paperclip Petes on duty. All of them want to help with your letter.', icon: '🗣️', cond: { type: 'ai_count', target: 'mini', value: 25 } },
+    { id: 'a_ai_chat_25', name: 'Chatty Circle', desc: '25 ChattyGBTs. The phone has stopped ringing.', icon: '📞', cond: { type: 'ai_count', target: 'chat', value: 25 } },
+    { id: 'a_ai_code_25', name: 'Typing Pool', desc: '25 GitPassengers. More branches than ideas.', icon: '🌿', cond: { type: 'ai_count', target: 'code', value: 25 } },
+    { id: 'a_ai_bild_25', name: 'Gallery Opening', desc: '25 Halfway Trips. The walls are covered in fingers.', icon: '🖼️', cond: { type: 'ai_count', target: 'bild', value: 25 } },
+    { id: 'a_ai_agent_25', name: 'Swarm Session', desc: '25 AutoGBT swarms. The office is buzzing.', icon: '🐝', cond: { type: 'ai_count', target: 'agent', value: 25 } },
+    { id: 'a_ai_forscher_25', name: 'Symposium', desc: '25 Puzzlements. Each one cites the others.', icon: '🎓', cond: { type: 'ai_count', target: 'forscher', value: 25 } },
+    { id: 'a_ai_super_25', name: 'Beta Group', desc: '25 Berry Thinkers. Together they almost count correctly.', icon: '🌟', cond: { type: 'ai_count', target: 'super', value: 25 } },
+    { id: 'a_ai_agi_25', name: 'Omniscience Summit', desc: '25 Q-Stars. All AGI, all internal, nothing concrete.', icon: '🧠', cond: { type: 'ai_count', target: 'agi', value: 25 } },
+    { id: 'a_run_1k', name: 'First Thousand', desc: 'One thousand earned this run. Hooray.', icon: '💶', cond: { type: 'runEarned', value: 1e3 } },
+    { id: 'a_run_1m', name: 'Million Run', desc: 'One million this run. The founders sweat briefly.', icon: '💰', cond: { type: 'runEarned', value: 1e6 } },
+    { id: 'a_run_1b', name: 'Billion Run', desc: 'One billion this run. The garage is moving out.', icon: '🏢', cond: { type: 'runEarned', value: 1e9 } },
+    { id: 'a_total_1bio', name: 'Trillion Total', desc: 'One trillion earned in total. The tax office says hi.', icon: '🏦', cond: { type: 'totalEarned', value: 1e12 } },
+    { id: 'a_total_1brd', name: 'Nonillion Total', desc: 'One nonillion earned in total. The tax office hired a mathematician.', icon: '💎', cond: { type: 'totalEarned', value: 1e30 } },
+    { id: 'a_level_1', name: 'Back-Yard Getaway', desc: 'Moved into the back-yard office. The garage weeps quietly.', icon: '🏠', cond: { type: 'level', value: 1 } },
+    { id: 'a_level_2', name: 'Loft Love', desc: 'Startup loft reached. The fridge is made of glass.', icon: '🛋️', cond: { type: 'level', value: 2 } },
+    { id: 'a_level_3', name: 'Campus Tourist', desc: 'Tech campus reached. Every bike counts as a company car.', icon: '🚲', cond: { type: 'level', value: 3 } },
+    { id: 'a_level_4', name: 'Data Center Fan', desc: 'Mega data center reached. It hums like an ambitious fridge.', icon: '🖥️', cond: { type: 'level', value: 4 } },
+    { id: 'a_level_5', name: 'Detached from Reality', desc: 'Orbital station reached. The break room is now in space.', icon: '🚀', cond: { type: 'level', value: 5 } },
+    { id: 'a_ceo_1', name: 'First Boss', desc: 'Hired a CEO. The job posting was short.', icon: '👔', cond: { type: 'ceos', value: 1 } },
+    { id: 'a_ceo_4', name: 'C-Suite', desc: 'Four CEOs hired. Chairs alone are no longer enough.', icon: '🪑', cond: { type: 'ceos', value: 4 } },
+    { id: 'a_ceo_8', name: 'Executive Floor', desc: 'All eight CEOs hired. The elevator is overwhelmed.', icon: '🛗', cond: { type: 'ceos', value: 8 } },
+    { id: 'a_trade_1', name: 'First Share', desc: 'First stock trade made. Nobody read the fees.', icon: '📊', cond: { type: 'trades', value: 1 } },
+    { id: 'a_trade_100', name: 'Day Trader Dynasty', desc: '100 trades. The desk is now made entirely of charts.', icon: '📈', cond: { type: 'trades', value: 100 } },
+    { id: 'a_stock_1m', name: 'Market Shark', desc: '1M in stock profits. The shark is satisfied.', icon: '🦈', cond: { type: 'stockProfit', value: 1e6 } },
+    { id: 'a_prestige_1', name: 'Exit Premiere', desc: 'Sold the company once. The buyer was also a company.', icon: '🚪', cond: { type: 'prestige', value: 1 } },
+    { id: 'a_prestige_5', name: 'Serial Seller', desc: 'Five exits. The garage is a franchise by now.', icon: '🔁', cond: { type: 'prestige', value: 5 } },
+    { id: 'a_ai_all_50', name: 'Evenly Spread', desc: 'At least 50 of every AI. The garage is now a warehouse.', icon: '📦', cond: { type: 'ai_all', value: 50 } }
+  ],
+
+  offlineHeadlines: [
+    'The Token Courier: Earned while asleep, {money} in the bank!',
+    'Extra! Extra! Company worked all night and made {money}.',
+    'Sensation: Machines cash in without a boss, {money} received.',
+    'Morning Market: Garage made {money}, founder still snoring.',
+    'Market Letter: While everyone slept, {money} rolled in.',
+    'Column: Machines outwork interns, {money} proves it.',
+    'Breaking: Paperclip Pete earned {money} without being asked.',
+    'Local News: Back yard is buzzing, {money} received.'
+  ]
+};
